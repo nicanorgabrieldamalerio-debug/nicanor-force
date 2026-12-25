@@ -1,0 +1,48 @@
+{
+  "name": "nicanor-force",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "concurrently -n game,api -c blue,green \"npm:dev:game\" \"npm:dev:api\"",
+    "dev:phone": "concurrently -n game,api -c blue,green \"vite --host\" \"npm:dev:api\"",
+    "dev:game": "vite",
+    "dev:api": "node --watch server/index.js",
+    "db:setup": "node database/migrate.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "build:vercel": "node database/migrate.js; vite build",
+    "start:online": "node database/migrate.js; node server/index.js",
+    "preview": "vite preview",
+    "bake": "node tools/bake-light.mjs",
+    "test": "node --test tests/*.test.js"
+  },
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.1",
+    "@fontsource/saira-stencil-one": "^5.3.1",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@react-three/postprocessing": "^3.2.2",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "lucide-react": "^1.96.0",
+    "pg": "^8.23.1",
+    "postprocessing": "^6.39.6",
+    "react": "~19.3.1",
+    "react-dom": "~19.3.1",
+    "three": "^0.187.0",
+    "zustand": "^5.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.6"
+  }
+}

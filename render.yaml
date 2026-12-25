@@ -1,0 +1,22 @@
+# Tells Render (https://render.com) how to host NICANOR FORCE.
+# In the Render dashboard: New > Blueprint, then choose this repository.
+services:
+  - type: web
+    name: nicanor-force
+    runtime: node
+    plan: free
+    region: singapore
+    buildCommand: npm ci --include=dev && npm run build
+    # Updates the database tables, then starts the game and the API
+    startCommand: npm run start:online
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: HOST
+        value: 0.0.0.0
+      - key: TRUST_PROXY
+        value: "1"
+      # Render asks for this when you create the service. Never write the real value here.
+      - key: DATABASE_URL
+        sync: false
